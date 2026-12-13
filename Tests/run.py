@@ -120,6 +120,8 @@ class Handler(BaseHTTPRequestHandler):
                                 if STATE['seekReadCount'] == 2: STATE['position'] += 2000
                             STATE['positionReads'].append(STATE['position'])
                             value=[{'type':'i64_', 'i64_':STATE['position']}]
+                            if 'playerAfterPosition' in STATE:
+                                STATE['player'] = STATE.pop('playerAfterPosition')
                     elif path == 'settings:/mediaPlayer/playMode':
                         value=[{'type':'playerPlayMode','playerPlayMode':STATE['mode']}]
                     elif path.startswith('settings:/presets/presets/'):
