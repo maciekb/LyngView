@@ -1025,6 +1025,9 @@ final class FeedbackSleepGate {
                    "observation exit preserves actionable command feedback")
 
         _ = try await control("reset")
+        // Hold the fixture clock steady until the poll carrying the slot change.
+        // Otherwise an unrelated tick can satisfy the position assertion.
+        _ = try await control("config", ["paused":true, "position":10000])
         observer = Task { await store.observe(host: "127.0.0.1") }
         try await wait { store.connected }
         let trackQueues = (try await control("state"))["queueSizes"] as! [String:Int]
@@ -1046,15 +1049,18 @@ final class FeedbackSleepGate {
         let sharedQueues = state["queueSizes"] as! [String:Int]
         try expect(sharedQueues == trackQueues.mapValues { _ in 13 } && store.metrics.summary().queues == 1,
                    "panel adds ten paths to the existing player queue")
-        let positionBeforeChange = store.timing.position
-        _ = try await control("config", ["presetPageDelay":0, "presetSlotReads":[], "presetPath":"fixture:changed-live"])
-        try await wait { store.presets.first?.path == "fixture:changed-live" }
-        try expect(store.presets.first?.path == "fixture:changed-live", "preset subscription updates open list")
+        try expect(store.timing.position == 10000, "position stays at the fixture baseline before the mixed batch")
+        _ = try await control("config", ["presetPageDelay":0, "presetSlotReads":[],
+                                         "presetPath":"fixture:changed-live", "position":42000])
+        // A metadata refresh can finish after the slot read from the same batch.
+        try await wait { store.presets.first?.path == "fixture:changed-live" && store.timing.position == 42000 }
         state = try await control("state")
+        try expect(store.presets.first?.path == "fixture:changed-live" && store.timing.position == 42000,
+                   "the mixed batch updates both the open list and the playback position")
         try expect((state["presetSlotReads"] as! [Int]) == [1], "one changed preset refreshes only its slot")
-        try expect(store.timing.position != positionBeforeChange && (state["maxPolls"] as! [String:Int]) == trackQueues.mapValues { _ in 1 },
-                   "a mixed batch updates position and preset using one outstanding poll")
-        _ = try await control("config", ["presetPageDelay":0.5])
+        try expect((state["maxPolls"] as! [String:Int]) == trackQueues.mapValues { _ in 1 },
+                   "the mixed batch uses one outstanding poll on the original queue")
+        _ = try await control("config", ["paused":false, "presetPageDelay":0.5])
         let olderRefresh = Task { await store.loadPresets() }
         var staleReadStarted = false
         for _ in 0..<100 {
