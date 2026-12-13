@@ -6,7 +6,7 @@ The [README](../README.md) is the end-user guide. This document covers building 
 
 Use macOS with Xcode and the tvOS SDK. Regression checks also require Python 3 and the Swift tools. Run the commands below from the repository root.
 
-Open `LyngView.xcodeproj` and select the **LyngView** scheme. The target supports tvOS 17.0 and later. The local build was verified with Xcode 27; the [Checks workflow](../.github/workflows/checks.yml) selects Xcode 26.2 on `macos-15`. That toolchain must be available on the runner for CI to work.
+Open `LyngView.xcodeproj` and select the **LyngView** scheme. The target supports tvOS 17.0 and later. The local build was verified with Xcode 27; the [Checks workflow](../.github/workflows/checks.yml) selects Xcode 26.2 on `macos-26`. That toolchain must be available on the runner for CI to work.
 
 ## Simulator build
 
@@ -57,7 +57,7 @@ For an authorized physical installation use `scripts/install-device.sh --device 
 1. Ensure the Mac and Apple TV can access the same local network. Pair Apple TV with Xcode and select it as the destination for the **LyngView** scheme.
 2. Sign in to Xcode with your Apple Developer account. In the repository root, create `Signing.local.xcconfig` with one line: `DEVELOPMENT_TEAM = YOUR_TEAM_ID`, substituting your team ID. Both Debug and Release load this ignored file through `Signing.xcconfig`. Check **Signing & Capabilities** before installing. Simulator builds do not need a team.
 3. Use **Run** in Xcode to launch the app. `scripts/build.sh` builds only the simulator version.
-4. Follow the [first-connection instructions](../README.md#pierwsze-połączenie). Unlike iOS, tvOS does not implement [Local Network Privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy).
+4. Follow the [first-connection instructions](../README.md#first-connection). Unlike iOS, tvOS does not implement [Local Network Privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy).
 
 Local installation does not verify App Store distribution.
 
@@ -73,7 +73,11 @@ python3 Tests/run.py
 
 Run `scripts/install-hooks.sh` once per clone. The installer refuses to replace an existing hook or custom hooks directory. For each distinct branch tip being pushed, the hook runs whitespace checks, regressions and the simulator build against the exact Git tree in temporary storage, then removes that copy. Branch deletions and tag updates do not trigger builds. A failed check blocks the push; the success line identifies the verified commit. To uninstall, remove only the symlink created by the installer.
 
-The [Checks workflow](../.github/workflows/checks.yml) defines equivalent checks for repositories with GitHub Actions enabled. Local hooks do not require Actions and cannot enforce checks on other clones or GitHub merges.
+### GitHub checks and branch protection
+
+The [Checks workflow](../.github/workflows/checks.yml) runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. The local hook cannot enforce checks on other clones or GitHub merges.
+
+The [main ruleset](../.github/main-ruleset.json) is an import file, not active protection. After **Regressions and tvOS build** has passed and the repository plan supports rulesets, open **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. Import the JSON once, confirm the target is `main` and the check provider is GitHub Actions, then save it as **Active**. Verify the rule under **Branches**. It requires an up-to-date pull request, resolved conversations and a passing check, but no second reviewer. It also blocks force pushes and deletion.
 
 ## Local network
 

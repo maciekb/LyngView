@@ -1,140 +1,78 @@
 # LyngView
 
-LyngView to aplikacja na Apple TV, która wyświetla informacje o odtwarzaniu na wzmacniaczu **Lyngdorf TDAI-2210** i pozwala sterować odtwarzaczem pilotem. Dźwięk odtwarza wzmacniacz; Apple TV pokazuje metadane i wysyła polecenia przez sieć lokalną.
+**English** · [Polski](README.pl.md)
 
-LyngView jest niezależnym, nieoficjalnym projektem. Nie jest powiązany z Lyngdorf Audio ani Steinway Lyngdorf. Producenci nie zapewniają wsparcia dla aplikacji. Znaki towarowe należą do ich właścicieli.
+LyngView turns an Apple TV into a Now Playing display and remote for the **Lyngdorf TDAI-2210**. The amplifier plays the audio. Apple TV shows artwork, track details and amplifier status, and sends playback commands over your local network.
 
-## Wymagania i instalacja
+LyngView is an independent project. It is not affiliated with, endorsed by or supported by Lyngdorf Audio or Steinway Lyngdorf. Trademarks belong to their respective owners.
 
-- Apple TV z tvOS 17 lub nowszym.
-- Lyngdorf TDAI-2210 dostępny w tej samej sieci lokalnej co Apple TV.
-- Do instalacji z tego repozytorium: Mac z Xcode, sparowane Apple TV i podpisywanie aplikacji własnym zespołem deweloperskim.
+## Install on Apple TV
 
-Opisana metoda instalacji to uruchomienie aplikacji z Xcode na własnym Apple TV. Szczegółowe kroki znajdują się w [przewodniku instalacji i budowania](docs/development.md#apple-tv-installation). Ten sam przewodnik opisuje uruchomienie w symulatorze.
+You need an Apple TV running tvOS 17 or later, a TDAI-2210 on the same trusted local network, and a Mac with Xcode and the tvOS SDK. The tested amplifier profile is firmware **1.1.8**. Other versions are marked unverified.
 
-## Język aplikacji
+1. Open `LyngView.xcodeproj` and select the **LyngView** scheme.
+2. Pair your Apple TV with Xcode and select it as the destination. [Configure signing locally](docs/development.md#apple-tv-installation) with your own Apple Developer team.
+3. Choose **Run** in Xcode. For a simulator build without a signing team, see the [development guide](docs/development.md#simulator-build).
 
-LyngView używa polskiego, gdy pierwszy preferowany język Apple TV jest polski. Dla angielskiego i wszystkich pozostałych języków używa angielskiego, również gdy polski jest dalej na liście preferencji. Aplikacja uwzględnia zmianę języka przy uruchomieniu lub powrocie do aktywnego stanu. Nie ma osobnego przełącznika języka.
+LyngView uses Polish if it is the first preferred language on Apple TV and English otherwise. Number formatting follows the system region. Track, station and input names come from the amplifier.
 
-Format liczb wynika z ustawień regionu. Tytuły, wykonawcy oraz nazwy presetów i wejść ze wzmacniacza zachowują oryginalną treść.
+## First connection
 
-Poniższe instrukcje używają polskich nazw przycisków.
+1. Launch LyngView. It tries `tdai2210.local` by default.
+2. If the amplifier uses a different address, open **Settings → Connection → Edit address** or select **Connection** while offline.
+3. Enter the hostname or IPv4 address without a scheme or port, then select **Connect**. LyngView remembers the address.
+4. Start music from a source such as Spotify Connect, or select a saved station in **Presets**.
 
-## Pierwsze połączenie
+Use the amplifier or its own remote to change the input, volume, mute, power or sound profile. LyngView displays these settings when available but does not adjust them.
 
-1. Uruchom LyngView. Aplikacja próbuje połączyć się z `tdai2210.local`.
-2. Jeśli wzmacniacz ma inny adres, otwórz **Ustawienia → Połączenie → Zmień adres** albo przycisk **Połączenie** widoczny bez połączenia.
-3. Wpisz nazwę hosta lub adres IPv4, np. `tdai2210.local` albo `192.168.1.50`, bez `http://` i numeru portu. Zatwierdź połączenie.
-4. Uruchom odtwarzanie na wzmacniaczu, np. przez Spotify Connect, lub wybierz zapisany preset w LyngView.
+## Siri Remote
 
-Podczas stabilnego odtwarzania przez Spotify Connect pasek postępu przesuwa się lokalnie. LyngView sprawdza pozycję co 5 sekund i nadal nasłuchuje zmian utworu. Przewinięcie z telefonu może być widoczne z kilkusekundowym opóźnieniem.
-
-Adres wzmacniacza jest zapamiętywany. Zakres metadanych i dostępne przyciski zależą od wybranego źródła.
-
-## Obsługa pilotem
-
-Strzałki przenoszą fokus między elementami, przycisk wyboru wykonuje akcję, a **Back/Menu** wraca z otwartego widoku.
-
-### Utwory i przewijanie
-
-Ekran eksponuje okładkę, tytuł i wykonawcę. Podstawowe sterowanie używa ikon; presety i informacje pokazują krótki podpis po ustawieniu fokusu. Pełne metadane i parametry źródła otwiera ikona **Informacje**. **Pauza/Wznów**, **Następny** i **Poprzedni** są dostępne, gdy pozwalają na nie źródło i aktualny stan odtwarzania. Przycisk **Play/Pause** pilota wykonuje główną dostępną akcję na ekranie odtwarzania; nie steruje odtwarzaczem w otwartych panelach.
-
-Gdy źródło nie podaje tytułu, ekran pokazuje stan odtwarzania, wykonawcę i podpisany album, jeśli są dostępne. Nazwa albumu lub playlisty nie zastępuje utworu. Bez okładki opis jest wyśrodkowany. Układ C przeznacza do czterech wierszy na długie tytuły. Pełne dane znajdziesz w **Informacjach**. Strzałka u dołu panelu wskazuje dalszą treść.
-
-Gdy sterowanie znika po zatrzymaniu, fokus wraca do **Presetów**. Jeśli lista jest pusta, uruchom muzykę w aplikacji źródłowej.
-
-Jeśli źródło obsługuje przewijanie:
-
-1. Ustaw fokus na pasku postępu.
-2. Strzałkami lewo/prawo wybierz pozycję w krokach po 10 sekund.
-3. Zatwierdź przyciskiem wyboru. Opuszczenie paska anuluje niezapisany wybór.
-
-W trakcie odtwarzania wybrane przesunięcie podąża za muzyką: **+10 s** oznacza dziesięć sekund do przodu w chwili zatwierdzenia, nie w chwili naciśnięcia strzałki. Podczas pauzy wybierasz stałą pozycję. Dymek pokazuje cel i różnicę w sekundach, a turkusowy znacznik bieżącą pozycję. Zmiana utworu, pauza, wznowienie lub osiągnięcie celu anuluje wybór. Gdy przestają napływać świeże dane pozycji, pasek zatrzymuje się i anuluje wybór. Przewijanie wraca po odebraniu aktualnej pozycji.
-
-### Spokojne słuchanie
-
-Po 8 sekundach odtwarzania bez użycia pilota znikają przyciski i liczniki czasu. Okładka, tytuł i wykonawca nie zmieniają położenia. Radio bez czasu trwania ma oznaczenie **Na żywo**. Pierwsza strzałka lub przycisk wyboru tylko odsłania sterowanie, bez komendy ani przewijania. Fokus wraca do poprzedniej dostępnej akcji. Dedykowany **Play/Pause** pilota nadal wykonuje główną akcję; **Back/Menu** zachowuje zwykłe działanie.
-
-Na rozpoznanym wejściu zewnętrznym, np. TV ARC, przyciski również znikają po 8 sekundach, jeśli wzmacniacz podał pełny stan. Wejście, dostępny format, profil, głośność i wyciszenie pozostają na ekranie. Sam wybór wejścia nie blokuje wygaszacza tvOS.
-
-W **Ustawienia → Wygląd odtwarzania → Podczas odsłuchu** najedź na opcję, aby przeczytać jej opis. **Minimalne** pokazuje tytuł i wykonawcę. Gdy brakuje tytułu, główne miejsce zajmuje wykonawca, a jeśli i jego brakuje — nazwa albumu z oznaczeniem „Album”. Układ ten pozostaje także po utracie połączenia, przy ostatnich znanych danych. **Standardowe** dodaje album i cienki pasek postępu u dołu ekranu, a **Hi-Fi** (domyślnie) także format źródła i profil wzmacniacza. Jeśli album powtarza tytuł i wykonawcę, jego pełna nazwa pozostaje w **Informacjach**.
-
-W układzie kinowym przy czterowierszowym tytule wykonawcy mogą zająć dwa wiersze, jeśli jest na to miejsce. Album znajdziesz wtedy w **Informacjach**, razem z pełnym tytułem i listą wykonawców.
-
-Gdy lista wykonawców jest za długa, aplikacja skraca ją między nazwami, a pojedynczą długą nazwę między słowami. Pełny tekst pozostaje dostępny w **Informacjach** i w VoiceOver.
-
-Wejście, głośność i wyciszenie pozostają widoczne w każdym wariancie, jeśli wzmacniacz je udostępnia. Komunikat o braku lub niepełnych danych wzmacniacza pozostaje przy źródle również po ukryciu sterowania. Szczegóły błędu znajdziesz w **Diagnostyce**.
-
-Po zmianie głośności lub wyciszenia przez dwie sekundy widać nowy stan również nad otwartym panelem. Podczas przewijania oraz gdy dół ekranu zajmuje komunikat lub pasek postępu bez przycisków, wskaźnik pojawia się w nagłówku. Nie przejmuje fokusu pilota i przyciemnia się razem z ekranem.
-
-Podczas odtwarzania utworu lub radia LyngView wstrzymuje automatyczne uruchamianie wygaszacza tvOS na głównym ekranie odtwarzania. Po pauzie, zatrzymaniu, utracie połączenia, otwarciu panelu lub wyjściu z aplikacji znów obowiązują ustawienia systemowe.
-
-W **Wyglądzie odtwarzania** tryb wieczorny przyciemnia informacje o utworze i ogranicza jasność okładki oraz tła. Po ukryciu sterowania szczególnie jasne okładki dodatkowo przygasają. Ochrona OLED działa niezależnie od wygaszacza tvOS. Przyciemnia ekran po 3 i 10 minutach bezczynności, także podczas pauzy. Przy włączonej opcji **Zwiększ kontrast** tekst zachowuje jasność, a ochrona OLED nie przyciemnia ekranu. Po 10 minutach nadal delikatnie przesuwa treść, chyba że włączono ograniczenie ruchu.
-
-Pauza, błąd lub otwarty panel utrzymują przyciski na ekranie. Powrót z Home zaczyna nowy, widoczny okres. Zmiana utworu lub grafiki nie udaje użycia pilota i nie przerywa spokojnego słuchania.
-
-Gdy błąd odtwarzania ma długi opis, ekran pokazuje krótki komunikat. Pełny tekst znajdziesz w **Ustawienia → Diagnostyka → Odtwarzacz**.
-
-### Presety i radio
-
-**Presety** pokazują tylko zapisane pozycje z 20 slotów (0–19), w dwóch kolumnach i z oryginalnymi numerami. Po otwarciu fokus trafia na aktywny preset lub pierwszą dostępną pozycję. Obrys wskazuje fokus pilota, a głośnik oznacza odtwarzane źródło. Zatwierdź kartę, aby uruchomić preset. Panel pobiera całą listę przy otwarciu i odświeża ją co 4 sekundy podczas przeglądania. Zmiany slotów 0–9 są też śledzone na bieżąco. **Odśwież** pozwala pobrać listę od razu. Aplikacja nie zapisuje ani nie usuwa presetów.
-
-Strzałki nad i pod listą wskazują, w którą stronę można przewinąć presety. Nie trzeba ich wybierać pilotem.
-
-Odświeżenie listy zachowuje fokus na wskazanym numerze, nawet gdy karta zmieni wiersz. Jeśli preset zniknie, fokus trafia na najbliższy zapisany numer, a przy pustej liście na **Odśwież**. Na końcu lewej kolumny strzałka w dół prowadzi do **Odśwież**, a na końcu prawej do **Zamknij**. Strzałka w górę z obu przycisków wraca do ostatnio wskazanego presetu.
-
-Jeśli lista się nie wczyta, wybierz **Odśwież**. Szczegóły błędu znajdziesz w **Ustawienia → Diagnostyka → Zapisane presety**. Po utracie połączenia panel nie pokazuje liczby presetów ani komunikatu o pustej liście. Fokus przechodzi na **Zamknij**.
-
-Gdy długie nazwy stacji mają wspólny początek, kafelki skracają go tak, aby pokazać różnice. Jeśli nazwa nie mieści się na kafelku, obok przycisków panelu pojawia się jej trzywierszowy podgląd. Dłuższy tekst zaczyna się przewijać po 1,5 sekundy. Gdy wszystkie nazwy mieszczą się na kafelkach, więcej miejsca zostaje na listę stacji.
-
-Gdy radio podaje tytuł i wykonawcę, nazwa stacji pozostaje w nagłówku lub obok oznaczenia **Na żywo**, jeśli źródło ją udostępnia.
-
-Dla zapisanych stacji airable:
-
-- **Poprzednia stacja / Następna stacja** przełączają cyklicznie zapisane stacje w kolejności slotów, pomijając treści nieradiowe. Przy jednej stacji oba przyciski są ukryte.
-- **Zatrzymaj** kończy transmisję, a **Wznów** ponownie uruchamia tę samą stację na żywo.
-- Po zatrzymaniu przez LyngView można wyjść do Home i wrócić do działającej aplikacji, zachowując możliwość wznowienia. Po zamknięciu procesu albo zmianie hosta, źródła lub wejścia wybierz preset ponownie.
-
-Radio bez długości utworu pokazuje **Na żywo**. Aplikacja czeka na zmiany metadanych i presetów bez odpytywania o pozycję transmisji. Wznowienie uruchamia bieżącą transmisję, bez powrotu do miejsca zatrzymania.
-
-### Panel informacji
-
-**Informacje** pokazują utwór i tor sygnałowy. Format materiału źródłowego i format wejścia wzmacniacza to osobne odczyty, nie pomiar sygnału po korekcji. Przewiń w dół, aby zobaczyć szczegóły. Po utracie połączenia zachowane dane są oznaczone jako ostatnio znane.
-
-**Ustawienia** otworzysz ikoną koła zębatego na ekranie odtwarzania lub przyciskiem pod treścią panelu **Informacje**. Powrót przywraca fokus w miejscu wejścia. **Wróć**, **Gotowe** i **Anuluj** cofają o jeden poziom.
-
-| Pozycja | Funkcja |
+| Action | How to use it |
 | --- | --- |
-| **Wygląd odtwarzania** | Przejdź między miniaturami w lewo lub w prawo i zatwierdź układ. Wybór jest zapamiętywany i dostępny również bez połączenia. |
-| **Tryb odtwarzania** | Dostępne dla źródła tryby shuffle/repeat i ich kombinacje. |
-| **Połączenie** | Stan połączenia, adres wzmacniacza i osobna opcja **Zmień adres**. |
-| **Diagnostyka** | Stan połączenia, model i firmware, możliwości odtwarzacza, wejście, głośność, mute, RoomPerfect i Voicing. Liczniki pokazują ruch HTTP i TCP oraz błędy z ostatniej minuty. Czas odpowiedzi obejmuje też oczekiwanie na zdarzenia. |
+| Navigate | Move focus with the directional controls. Press the center to select. **Back/Menu** returns one level. |
+| Control playback | Use **Play/Pause** on the playback screen, even when controls are hidden. It does not control playback inside panels. Previous, Next and playback modes depend on the source. |
+| Seek | Focus the progress bar, press left or right in 10-second steps, then select to confirm. Move away to cancel. |
+| Read full metadata | Open **Information** and scroll down for the complete track, source and signal details. |
+| Change playback mode | Open **Settings → Playback mode** for the shuffle and repeat options reported by the source. |
 
-Przy stanie **Połączenie częściowe** otwórz **Ustawienia → Połączenie**. Pod adresem zobaczysz, których danych brakuje. Naciśnij środek pilota, aby przejść do **Diagnostyki** bez zmiany adresu. Na wejściu zewnętrznym aplikacja nie wymaga aktywnego odtwarzacza HTTP.
+While music is playing, seeking is relative to the moment you confirm. While paused, the target stays fixed. A track change, pause, resume or stale position cancels the preview. With Spotify Connect, LyngView advances the bar locally and checks the position every five seconds during steady playback. A seek from a phone can take a few seconds to appear.
 
-Gdy wzmacniacz przestanie odpowiadać, w **Połączeniu** wybierz **Połącz ponownie**. Jeśli adres ma nieprawidłowy format, aplikacja wskaże **Zmień adres**. Szczegóły błędu połączenia znajdziesz w **Diagnostyce**.
+## While listening
 
-W **Informacjach** długi opis źródła ma trzywierszowy podgląd obok tytułu. Pełny tekst znajdziesz pod parametrami w sekcji **Źródło**.
+Controls and time counters disappear after eight seconds of playback without remote input. The first directional press or center click reveals them without sending a command. Controls stay visible during a pause, an error or an open panel. On a recognized external input, controls can also hide once amplifier status is complete.
 
-W **Informacjach** i **Diagnostyce** strzałki nad i pod treścią wskazują, w którą stronę możesz przewinąć ekran. Po ostatnim fragmencie strzałka w dół przenosi fokus na **Ustawienia** w Informacjach lub **Wróć** w Diagnostyce.
+In **Settings → Playback appearance**, choose artwork beside the title, full-screen artwork or a typography-first layout. Under **While listening**, choose how much information stays visible:
 
-## Ograniczenia i rozwiązywanie problemów
+- **Minimal** shows the title and artist.
+- **Standard** adds the album and a thin progress bar.
+- **Hi-Fi** (default) adds the source format and amplifier profile when available.
 
-Zgodność sprawdzano na **TDAI-2210 z firmware 1.1.8**. Inny firmware jest oznaczany w diagnostyce jako niezweryfikowany. Działanie wcześniejszej wersji podstawowego widoku i sterowania potwierdzono na fizycznym Apple TV; nowy wygląd i spokojne słuchanie wymagają osobnego odbioru na telewizorze; pozostałe zakresy i granice sprawdzeń opisuje [status weryfikacji](docs/testing.md#verification-status).
-Aplikacja odbiera stan wzmacniacza przez WebSocket (port 80). Dla wejść niestreamingowych, np. TV ARC, wstrzymuje odpytywanie odtwarzacza HTTP, chyba że otworzysz presety. Po zmianie na źródło streamingowe automatycznie wznawia odczyty. Jeśli WebSocket nie działa, aplikacja korzysta z TCP (port 84) i HTTP (port 8080).
+Input, volume and mute remain visible in all three modes when reported. Volume and mute changes also appear briefly over open panels. Missing artwork leaves room for text. Full credits remain in **Information** even when the playback screen shortens them.
 
+**Evening mode** reduces brightness. **OLED protection** dims the screen after three and ten minutes of inactivity, including while paused. Increase Contrast prevents dimming. After ten minutes the content shifts slightly unless Reduce Motion is on.
 
-Aplikacja nie zmienia zasilania, wejścia, głośności ani ustawień sprzętu. Parametry audio dotyczą zasobu raportowanego przez odtwarzacz, a nie formatu wyjściowego czy wewnętrznego przetwarzania wzmacniacza. Brakujące wartości pozostają niedostępne. Metadane nie są gwarantowane dla HDMI i wejść analogowych; radio może udostępniać grafikę stacji zamiast okładki utworu.
+During track or radio playback, LyngView keeps the main display awake. Normal tvOS screen saver settings apply again when playback pauses or stops, the connection drops, a panel opens or you leave the app. Selecting an external input alone does not keep the display awake.
 
-| Problem | Co sprawdzić |
+## Presets and live radio
+
+**Presets** lists only saved entries from the amplifier’s 20 slots (0–19). The outline shows remote focus; the speaker marks the playing source. Select a card to start playback. LyngView refreshes the list every four seconds while it is open. Select **Refresh** to reload it immediately. LyngView cannot save or delete presets.
+
+For saved airable stations, **Previous station** and **Next station** cycle through radio presets in slot order, skipping other content. With one station, these controls are hidden. **Stop** ends the stream. **Resume** restarts it live, not at the point where you stopped. After quitting the app or changing host, input or source, choose the preset again.
+
+## Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| **Brak połączenia** | Sprawdź adres w **Połączenie** oraz dostęp obu urządzeń do tej samej sieci. Jeśli nazwa hosta nie działa, spróbuj adresu IPv4. Po kolejnych błędach aplikacja wydłuża odstęp między próbami do 30 sekund. Wybierz **Połącz ponownie**, żeby spróbować od razu. |
-| **Brak metadanych lub okładki** | Czy wzmacniacz odtwarza oraz czy jego interfejs pokazuje te dane dla bieżącego źródła. |
-| **Nieaktywny przycisk lub brak przewijania** | Źródło może nie obsługiwać tej akcji albo stan może być nieaktualny. Powód niedostępnego przewijania można sprawdzić w **Diagnostyka**. |
-| **Nieruchomy pasek** | Odtwarzanie może być wstrzymane lub dane pozycji nie napływają. Sprawdź stan wzmacniacza i ostatnią pozycję w **Diagnostyka**. |
-| **Brak podglądu ustawień wzmacniacza** | Podgląd ma osobne połączenie i może być niedostępny mimo działających metadanych. W **Diagnostyka** wybierz **Odśwież podgląd** i sprawdź komunikat błędu. |
+| Not connected | Confirm both devices are on the same network. Try the amplifier’s IPv4 address and select **Reconnect**. Automatic retries can be up to 30 seconds apart. |
+| Partially connected | Open **Settings → Connection** to see which information is missing. **Diagnostics** shows the separate player and amplifier connections. |
+| Missing title, artwork or format | Check what the source reports. HDMI and analog inputs may have no track metadata. Radio may supply station artwork instead of an album cover. |
+| Progress stops or seeking is unavailable | Check **Diagnostics** for position freshness and seek support. Live radio has no fixed duration. |
+| Command accepted but not confirmed | Check the actual playback state before trying again. An accepted request does not prove that playback changed. |
 
-## Dalsza dokumentacja
+**Information** distinguishes the reported source format from the amplifier input format. Neither measures the signal after processing. After a disconnect, retained metadata is marked as last known.
 
-- [Instalacja, środowisko i budowanie](docs/development.md).
-- [Procedura testów i status weryfikacji](docs/testing.md).
+## Project resources
+
+- [Build and installation](docs/development.md) · [Testing and limitations](docs/testing.md#verification-status)
+- [Contributing](CONTRIBUTING.md) · [Reporting a security concern](SECURITY.md)
+- [MIT License](LICENSE)
