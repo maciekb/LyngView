@@ -370,8 +370,9 @@ struct AmplifierAPI {
         let position = try? await playTime()
         let receivedAt = ContinuousClock.now
         let after = try await playback()
-        // Timing is a separate node: discard it if the track changed during the read.
-        let coherent = before.playId != nil && before.playId == after.playId && before.state == after.state
+        // Radio can lose its duration without changing playId or playback state.
+        let coherent = after.duration != nil && before.playId != nil
+            && before.playId == after.playId && before.state == after.state
         return PlaybackSnapshot(playback: after, position: coherent ? position : nil, receivedAt: receivedAt,
                                 positionReadStartedAt: positionReadStartedAt, positionCoherent: coherent,
                                 playMode: includeMode ? try? await readPlayMode() : nil)

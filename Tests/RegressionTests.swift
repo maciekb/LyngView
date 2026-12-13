@@ -1123,6 +1123,22 @@ final class FeedbackSleepGate {
         let radio = try JSONDecoder().decode(Playback.self, from: JSONSerialization.data(withJSONObject: radioJSON))
         try expect(radio.artist == "Artist" && radio.title == "Song", "radio title heuristic")
         try expect(PlaybackAction.stop.isAvailable(in: radio) && !PlaybackAction.resume.isAvailable(in: radio), "radio stop separated from resume")
+        var timedRadio = radioJSON
+        timedRadio["status"] = ["duration":180000]
+        var live = radioJSON
+        live["status"] = ["duration":0]
+        live["trackRoles"] = ["title":"Artist - New Song", "mediaData":["metaData":["serviceID":"airableRadios","radioStation":true]]]
+        // Force the transition between the two metadata reads, with the same playId.
+        _ = try await control("reset")
+        _ = try await control("config", ["player":timedRadio, "playerAfterPosition":live])
+        let radioClient = try AmplifierAPI(host: "127.0.0.1")
+        let transition = try await radioClient.snapshot()
+        radioClient.session.invalidateAndCancel()
+        try expect(transition.playback.title == "New Song" && transition.playback.duration == nil,
+                   "the snapshot retains the new live metadata")
+        try expect(!transition.positionCoherent && transition.position == nil,
+                   "a position read across the transition to live radio is discarded")
+
         _ = try await control("reset")
         _ = try await control("config", ["player":radioJSON])
         observer = Task { await store.observe(host: "127.0.0.1") }
@@ -1140,19 +1156,15 @@ final class FeedbackSleepGate {
             throw NSError(domain: "Missing subscription profile: \(paths)", code: 1)
         }
         let originalQueue = try await waitForProfile(radioPaths, timeout: 15)
-        var timedRadio = radioJSON
-        timedRadio["status"] = ["duration":180000]
         _ = try await control("config", ["player":timedRadio, "playerEvents":true])
         let timedQueue = try await waitForProfile(AmplifierAPI.playerPaths + AmplifierAPI.presetPaths, timeout: 2)
         try await wait { store.timing.position != nil }
         try expect(timedQueue == originalQueue, "finite radio restores progress without replacing the queue")
-        var live = radioJSON
-        live["status"] = ["duration":0]
-        live["trackRoles"] = ["title":"Artist - New Song", "mediaData":["metaData":["serviceID":"airableRadios","radioStation":true]]]
         _ = try await control("config", ["player":live])
         let restoredQueue = try await waitForProfile(radioPaths, timeout: 15)
-        try expect(restoredQueue == originalQueue && store.timing.position == nil && store.playback?.title == "New Song",
-                   "zero-duration radio keeps metadata and presets but removes position updates")
+        try expect(restoredQueue == originalQueue, "live radio keeps metadata and presets on the original queue")
+        try expect(store.timing.position == nil, "zero-duration radio clears the previous position")
+        try expect(store.playback?.title == "New Song", "live radio shows the new title")
         await store.playPause()
         try expect(store.playback?.state == "stopped", "radio remote button issues stop")
         observer.cancel(); await observer.value
