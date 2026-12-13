@@ -1,0 +1,47 @@
+{
+  "state": "playing",
+  "playId": {
+    "timestamp": 100,
+    "systemMemberId": "fixture-device"
+  },
+  "controls": {
+    "pause": true,
+    "next_": true,
+    "previous": true,
+    "seekTime": true,
+    "playMode": {
+      "shuffle": true,
+      "repeatOne": true,
+      "repeatAll": true,
+      "shuffleRepeatOne": true,
+      "shuffleRepeatAll": true
+    }
+  },
+  "trackRoles": {
+    "title": "Fixture Track",
+    "icon": "https://example.com/art.png",
+    "mediaData": {
+      "metaData": {
+        "artist": "Fixture Artist",
+        "album": "Fixture Album",
+        "serviceID": "spotify",
+        "playbackSource": "Fixture Playlist"
+      },
+      "resources": [
+        {
+          "codec": "Free Lossless Audio Codec (FLAC)",
+          "sampleFrequency": 44100,
+          "bitsPerSample": 16,
+          "nrAudioChannels": 2,
+          "bitRate": 700000
+        }
+      ]
+    }
+  },
+  "mediaRoles": {
+    "title": "Fixture Playlist"
+  },
+  "status": {
+    "duration": 240000
+  }
+}

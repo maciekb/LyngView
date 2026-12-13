@@ -1,0 +1,14 @@
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+__pycache__/
+*.py[cod]
+/Signing.local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.xcarchive/
+*.ipa

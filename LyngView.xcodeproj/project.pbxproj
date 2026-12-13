@@ -1,0 +1,292 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000013 /* LyngViewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000E /* LyngViewApp.swift */; };
+		A00000000000000000000014 /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000F /* Playback.swift */; };
+		A00000000000000000000016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Assets.xcassets */; };
+		A00000000000000000000018 /* AmplifierStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* AmplifierStatus.swift */; };
+		A00000000000000000000034 = {isa = PBXBuildFile; fileRef = A00000000000000000000033; };
+		A0000000000000000000001A /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000019 /* Localization.swift */; };
+		A0000000000000000000001E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B /* Localizable.strings */; };
+		A00000000000000000000022 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* InfoPlist.strings */; };
+		A00000000000000000000024 /* ListeningPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000023 /* ListeningPresentation.swift */; };
+		A00000000000000000000026 /* ListeningRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* ListeningRemote.swift */; };
+		A00000000000000000000028 = {isa = PBXBuildFile; fileRef = A00000000000000000000027; };
+		A0000000000000000000002A = {isa = PBXBuildFile; fileRef = A00000000000000000000029; };
+		A0000000000000000000002C = {isa = PBXBuildFile; fileRef = A0000000000000000000002B; };
+		A0000000000000000000002E = {isa = PBXBuildFile; fileRef = A0000000000000000000002D; };
+		A00000000000000000000030 = {isa = PBXBuildFile; fileRef = A0000000000000000000002F; };
+		A00000000000000000000032 = {isa = PBXBuildFile; fileRef = A00000000000000000000031; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000009 /* LyngView.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LyngView.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0000000000000000000000E /* LyngViewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyngViewApp.swift; sourceTree = "<group>"; };
+		A0000000000000000000000F /* Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playback.swift; sourceTree = "<group>"; };
+		A00000000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A00000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A00000000000000000000017 /* AmplifierStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplifierStatus.swift; sourceTree = "<group>"; };
+		A00000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplifierControl.swift; sourceTree = "<group>"; };
+		A00000000000000000000019 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		A0000000000000000000001C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A0000000000000000000001D /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A00000000000000000000020 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A00000000000000000000021 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A00000000000000000000023 /* ListeningPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningPresentation.swift; sourceTree = "<group>"; };
+		A00000000000000000000025 /* ListeningRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningRemote.swift; sourceTree = "<group>"; };
+		A00000000000000000000027 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPolicy.swift; sourceTree = "<group>"; };
+		A00000000000000000000029 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackObserver.swift; sourceTree = "<group>"; };
+		A0000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandCoordinator.swift; sourceTree = "<group>"; };
+		A0000000000000000000002D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetRepository.swift; sourceTree = "<group>"; };
+		A0000000000000000000002F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		A00000000000000000000031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningViews.swift; sourceTree = "<group>"; };
+		A00000000000000000000035 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000008 /* LyngView */,
+				A00000000000000000000035 /* Signing.xcconfig */,
+				A00000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000009 /* LyngView.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000008 /* LyngView */ = {
+			isa = PBXGroup;
+			children = (
+				A0000000000000000000000E /* LyngViewApp.swift */,
+				A0000000000000000000000F /* Playback.swift */,
+				A00000000000000000000010 /* Info.plist */,
+				A00000000000000000000015 /* Assets.xcassets */,
+				A00000000000000000000017 /* AmplifierStatus.swift */,
+				A00000000000000000000033,
+				A00000000000000000000019 /* Localization.swift */,
+				A00000000000000000000023 /* ListeningPresentation.swift */,
+				A00000000000000000000025 /* ListeningRemote.swift */,
+				A00000000000000000000027,
+				A00000000000000000000029,
+				A0000000000000000000002B,
+				A0000000000000000000002D,
+				A0000000000000000000002F,
+				A00000000000000000000031,
+				A0000000000000000000001B /* Localizable.strings */,
+				A0000000000000000000001F /* InfoPlist.strings */,
+			);
+			path = LyngView;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000005 /* LyngView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000A /* Build configuration list for PBXNativeTarget "LyngView" */;
+			buildPhases = (
+				A0000000000000000000000B /* Sources */,
+				A0000000000000000000000C /* Frameworks */,
+				A0000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LyngView;
+			productName = LyngView;
+			productReference = A00000000000000000000009 /* LyngView.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = A00000000000000000000002 /* Build configuration list for PBXProject "LyngView" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				pl,
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000003;
+			productRefGroup = A00000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000005 /* LyngView */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000016 /* Assets.xcassets in Resources */,
+				A0000000000000000000001E /* Localizable.strings in Resources */,
+				A00000000000000000000022 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000013 /* LyngViewApp.swift in Sources */,
+				A00000000000000000000014 /* Playback.swift in Sources */,
+				A00000000000000000000018 /* AmplifierStatus.swift in Sources */,
+				A00000000000000000000034,
+				A0000000000000000000001A /* Localization.swift in Sources */,
+				A00000000000000000000024 /* ListeningPresentation.swift in Sources */,
+				A00000000000000000000026 /* ListeningRemote.swift in Sources */,
+				A00000000000000000000028,
+				A0000000000000000000002A,
+				A0000000000000000000002C,
+				A0000000000000000000002E,
+				A00000000000000000000030,
+				A00000000000000000000032,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		A0000000000000000000001B /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (A0000000000000000000001C /* en */, A0000000000000000000001D /* pl */);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A0000000000000000000001F /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (A00000000000000000000020 /* en */, A00000000000000000000021 /* pl */);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000035 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LyngView/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyngview.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		A00000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000035 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LyngView/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyngview.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000002 /* Build configuration list for PBXProject "LyngView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000006 /* Debug */,
+				A00000000000000000000007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0000000000000000000000A /* Build configuration list for PBXNativeTarget "LyngView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000011 /* Debug */,
+				A00000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}

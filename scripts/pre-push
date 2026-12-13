@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+# Drain Git's update list before running commands that might read stdin.
+tips=$(awk '$3 ~ /^refs\/heads\// && $2 !~ /^0+$/ && !seen[$2]++ {print $2}')
+[[ -n "$tips" ]] || exit 0
+empty=$(git hash-object -t tree /dev/null)
+work=$(mktemp -d "${TMPDIR:-/tmp}/lyngview-check.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+trap 'exit 130' INT TERM HUP
+for tip in $tips; do
+    echo "Checking LyngView $tip" >&2
+    git diff --check "$empty" "$tip"
+    mkdir "$work/$tip"
+    git archive --format=tar "$tip" | tar -xf - -C "$work/$tip"
+    (
+        cd "$work/$tip"
+        python3 -B Tests/run.py
+        scripts/build.sh >"$work/build.log" 2>&1 || { tail -80 "$work/build.log" >&2; exit 1; }
+    )
+    rm -rf "$work/$tip"
+    echo "LyngView verified: $tip" >&2
+done

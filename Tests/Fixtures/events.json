@@ -1,0 +1,10 @@
+[
+  {
+    "itemType": "update",
+    "path": "player:player/data/playTime",
+    "itemValue": {
+      "type": "i64_",
+      "i64_": 10000
+    }
+  }
+]

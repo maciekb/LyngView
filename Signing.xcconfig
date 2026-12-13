@@ -1,0 +1,2 @@
+// For physical Apple TV builds, set DEVELOPMENT_TEAM in this untracked file.
+#include? "Signing.local.xcconfig"
