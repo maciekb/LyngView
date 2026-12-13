@@ -4,9 +4,9 @@ The [README](../README.md) is the end-user guide. This document covers building 
 
 ## Environment
 
-Use macOS with Xcode and the tvOS SDK. Regression checks also require Python 3 and the Swift tools. Run the commands below from the repository root.
+Use macOS with Xcode 27.2 and the tvOS SDK. Regression checks also require Python 3 and the Swift tools. Run the commands below from the repository root.
 
-Open `LyngView.xcodeproj` and select the **LyngView** scheme. The target supports tvOS 17.0 and later. The local build was verified with Xcode 27; the [Checks workflow](../.github/workflows/checks.yml) selects Xcode 26.2 on `macos-26`. That toolchain must be available on the runner for CI to work.
+Open `LyngView.xcodeproj` and select the **LyngView** scheme. The target supports tvOS 17.0 and later. The [Checks workflow](../.github/workflows/checks.yml) selects Xcode 27.2 on GitHub’s `xcode-27` runner. Xcode 26.2 cannot resolve the SwiftUI `ScrollView` initializer in the Information panel.
 
 ## Simulator build
 
